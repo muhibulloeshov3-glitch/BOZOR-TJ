@@ -1,77 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="tg">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087f5b">
-<title>BOZOR TJ</title>
+<meta name="description" content="BOZOR TJ — бозори онлайн барои хариду фурӯш дар Тоҷикистон.">
+<title>BOZOR TJ — Бозори Тоҷикистон</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6f5;color:#17211d;font-family:Arial,sans-serif;padding-bottom:80px}
-header{background:#087f5b;color:white;padding:18px 16px;border-radius:0 0 22px 22px}
-.brand{font-size:24px;font-weight:bold}
-.location{font-size:12px;margin-top:6px}
-.search{margin-top:15px;background:white;border-radius:12px;padding:13px}
-.search input{border:0;outline:0;width:90%;font-size:14px}
-main{padding:16px;max-width:680px;margin:auto}
-.heading{font-size:18px;font-weight:bold;margin:18px 0 12px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{background:white;border:1px solid #e8eeea;border-radius:14px;text-align:center;padding:13px 3px;font-size:12px;font-weight:bold}
-.cat span{display:block;font-size:25px;margin-bottom:7px}
-.banner{background:linear-gradient(120deg,#075c45,#15966b);color:white;padding:20px;border-radius:17px;margin-top:18px}
-.banner strong{font-size:19px}
-.banner p{font-size:13px;line-height:1.5}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:white;border-radius:14px;overflow:hidden;border:1px solid #e8eeea}
-.photo{height:110px;background:#e3eee7;display:grid;place-items:center;font-size:43px}
-.info{padding:10px}
-.price{color:#087f5b;font-weight:bold;font-size:14px}
-.name{font-size:13px;font-weight:bold;margin-top:6px}
-.place{font-size:11px;color:#78847e;margin-top:7px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e8eeea;display:flex;justify-content:space-around;padding:12px 2px}
-nav a{text-decoration:none;color:#78847e;text-align:center;font-size:10px}
-nav b{display:block;font-size:21px;font-weight:normal;margin-bottom:3px}
-nav .active{color:#087f5b;font-weight:bold}
+:root{--green:#087f5b;--dark:#07533f;--bg:#f3f6f4;--ink:#17231d;--muted:#718078;--line:#e3eae5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;padding-bottom:84px}
+header{background:linear-gradient(130deg,var(--dark),#0c9569);color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px}
+.top,main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:800;letter-spacing:.3px}.tag{font-size:12px;opacity:.9;margin-top:5px}.post-top{background:#fff;color:var(--green);border:0;border-radius:11px;padding:11px 13px;font-weight:bold}
+.search{max-width:760px;margin:17px auto 0;background:#fff;border-radius:13px;display:flex;align-items:center;padding:0 13px;color:#718078}.search input{width:100%;border:0;outline:0;padding:14px 9px;font-size:15px}
+main{padding:16px}.heading{font-size:18px;font-weight:800;margin:18px 0 12px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 3px;text-align:center;font-size:12px;font-weight:bold;color:var(--ink);cursor:pointer}.cat span{display:block;font-size:25px;margin-bottom:7px}.cat.active{border:2px solid var(--green);background:#eaf6f0;color:var(--green)}
+.banner{background:linear-gradient(115deg,#075c45,#15966b);color:white;padding:19px;border-radius:17px;margin-top:17px}.banner strong{font-size:18px}.banner p{font-size:13px;line-height:1.5;margin-bottom:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}.toolbar select{border:1px solid var(--line);border-radius:10px;padding:9px;background:white;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{background:white;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-width:0}.photo{height:126px;background:#e5f0e9;display:grid;place-items:center;font-size:48px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:11px}.price{color:var(--green);font-weight:bold;font-size:14px}.name{font-size:14px;font-weight:bold;margin-top:6px;overflow-wrap:anywhere}.place{font-size:11px;color:var(--muted);margin-top:7px}.item-actions{display:flex;gap:7px;margin-top:10px}.item-actions button{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px;color:var(--green);font-size:12px}.empty{grid-column:1/-1;text-align:center;background:#fff;padding:28px 14px;border-radius:14px;color:var(--muted)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 2px max(9px,env(safe-area-inset-bottom))}nav button{border:0;background:none;color:#78847e;text-align:center;font-size:10px;min-width:54px}nav b{display:block;font-size:21px;font-weight:normal;margin-bottom:3px}nav button.active{color:var(--green);font-weight:bold}
+dialog{border:0;border-radius:18px;width:min(92%,480px);padding:0;box-shadow:0 18px 60px #0003}dialog::backdrop{background:#10251dcc}.modal{padding:20px}.modal h2{margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:#fff}.field textarea{min-height:75px;resize:vertical}.actions{display:flex;gap:9px;margin-top:16px}.actions button{flex:1;border:0;border-radius:10px;padding:12px;font-weight:bold}.primary{background:var(--green);color:white}.secondary{background:#edf2ee;color:var(--ink)}.notice{font-size:12px;color:var(--muted);line-height:1.5}
+@media(min-width:600px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:145px}.categories{gap:12px}}
 </style>
 </head>
 <body>
-<header>
-<div class="brand">BOZOR TJ 🇹🇯</div>
-<div class="location">📍 Бозори Тоҷикистон</div>
-<div class="search">⌕ <input type="search" placeholder="Чӣ меҷӯед?"></div>
-</header>
+<header><div class="top"><div><div class="brand">BOZOR TJ 🇹🇯</div><div class="tag">Бозори рақамии Тоҷикистон</div></div><button class="post-top" id="topPost">＋ Эълон</button></div><div class="search">⌕ <input id="search" type="search" placeholder="Чӣ меҷӯед? Масалан, мошин..."></div></header>
 <main>
 <div class="heading">Категорияҳо</div>
-<section class="categories">
-<div class="cat"><span>🏠</span>Амвол</div>
-<div class="cat"><span>🚗</span>Мошинҳо</div>
-<div class="cat"><span>📱</span>Электроника</div>
-<div class="cat"><span>🛋️</span>Мебел</div>
-<div class="cat"><span>👕</span>Либос</div>
-<div class="cat"><span>💼</span>Ҷойи кор</div>
-<div class="cat"><span>🔧</span>Хизматрасонӣ</div>
-<div class="cat"><span>📦</span>Дигар</div>
+<section class="categories" id="categories">
+<button class="cat active" data-cat="Ҳама"><span>🛍️</span>Ҳама</button><button class="cat" data-cat="Амвол"><span>🏠</span>Амвол</button><button class="cat" data-cat="Мошинҳо"><span>🚗</span>Мошинҳо</button><button class="cat" data-cat="Электроника"><span>📱</span>Электроника</button><button class="cat" data-cat="Мебел"><span>🛋️</span>Мебел</button><button class="cat" data-cat="Либос"><span>👕</span>Либос</button><button class="cat" data-cat="Ҷойи кор"><span>💼</span>Ҷойи кор</button><button class="cat" data-cat="Хизматрасонӣ"><span>🔧</span>Хизматрасонӣ</button>
 </section>
-<section class="banner">
-<strong>Хариду фурӯш дар тамоми Тоҷикистон 🇹🇯</strong>
-<p>Эълони худро ҷойгир кунед ва харидори худро пайдо намоед.</p>
-</section>
-<div class="heading">Эълонҳои охирин</div>
-<section class="cards">
-<div class="item"><div class="photo">🏡</div><div class="info"><div class="price">Нарх мувофиқа мешавад</div><div class="name">Хона барои фурӯш</div><div class="place">📍 Душанбе</div></div></div>
-<div class="item"><div class="photo">🚘</div><div class="info"><div class="price">Нарх мувофиқа мешавад</div><div class="name">Автомобил барои фурӯш</div><div class="place">📍 Ҳисор</div></div></div>
-<div class="item"><div class="photo">📱</div><div class="info"><div class="price">Нарх мувофиқа мешавад</div><div class="name">Телефон ва техника</div><div class="place">📍 Тоҷикистон</div></div></div>
-<div class="item"><div class="photo">🛋️</div><div class="info"><div class="price">Нарх мувофиқа мешавад</div><div class="name">Мебел барои хона</div><div class="place">📍 Ваҳдат</div></div></div>
-</section>
+<section class="banner"><strong>Хариду фурӯш дар тамоми Тоҷикистон 🇹🇯</strong><p>Эълони худро ҷойгир кунед ва харидори худро пайдо намоед.</p></section>
+<div class="toolbar"><div class="heading" id="listTitle">Эълонҳо</div><select id="sort"><option value="new">Навтарин</option><option value="cheap">Аввал арзон</option><option value="expensive">Аввал қимат</option></select></div>
+<section class="cards" id="cards"></section>
 </main>
-<nav>
-<a class="active" href="#"><b>⌂</b>Асосӣ</a>
-<a href="#"><b>♡</b>Дӯстдошта</a>
-<a href="#"><b>＋</b>Эълон</a>
-<a href="#"><b>▤</b>Эълонҳои ман</a>
-<a href="#"><b>♙</b>Профил</a>
-</nav>
-</body>
-</html>
-
+<nav><button class="active" data-view="all"><b>⌂</b>Асосӣ</button><button data-view="favorites"><b>♡</b>Дӯстдошта</button><button id="navPost"><b>＋</b>Эълон</button><button data-view="mine"><b>▤</b>Эълонҳои ман</button></nav>
+<dialog id="adDialog"><form class="modal" id="adForm"><h2>Эълони нав</h2><div class="field"><label for="adName">Номи мол ё хизмат</label><input id="adName" required maxlength="90" placeholder="Масалан, iPhone 13"></div><div class="field"><label for="adPrice">Нарх (сомонӣ)</label><input id="adPrice" type="number" min="0" step="1" placeholder="Масалан, 4500"></div><div class="field"><label for="adCategory">Категория</label><select id="adCategory" required><option>Амвол</option><option>Мошинҳо</option><option>Электроника</option><option>Мебел</option><option>Либос</option><option>Ҷойи кор</option><option>Хизматрасонӣ</option><option>Дигар</option></select></div><div class="field"><label for="adCity">Шаҳр ё ноҳия</label><input id="adCity" required maxlength="60" placeholder="Масалан, Душанбе"></div><div class="field"><label for="adPhone">Рақами телефон</label><input id="adPhone" type="tel" required maxlength="25" placeholder="+992 ..."></div><div class="field"><label for="adDescription">Маълумоти иловагӣ</label><textarea id="adDescription" maxlength="500" placeholder="Ҳолат, хусусиятҳо..."></textarea></div><p class="notice">Эълон дар ҳамин браузер нигоҳ дошта мешавад. Барои нашри умумӣ ва дидани он аз дигар телефонҳо сервер лозим аст.</p><div class="actions"><button type="button" class="secondary" id="cancelAd">Бекор</button><button class="primary" type="submit">Нигоҳ доштан</button></div></form></dialog>
+<dialog id="detailDialog"><div class="modal" id="detailBody"></div></dialog>
+<script>
+const seed=[
+{id:'demo1',name:'Хона барои фурӯш',price:0,category:'Амвол',city:'Душанбе',phone:'',description:'Намунаи намоишӣ',emoji:'🏡',demo:true,created:4},
+{id:'demo2',name:'Автомобил барои фурӯш',price:0,category:'Мошинҳо',city:'Ҳисор',phone:'',description:'Намунаи намоишӣ',emoji:'🚘',demo:true,created:3},
+{id:'demo3',name:'Телефон ва техника',price:0,category:'Электроника',city:'Тоҷикистон',phone:'',description:'Намунаи намоишӣ',emoji:'📱',demo:true,created:2},
+{id:'demo4',name:'Мебел барои хона',price:0,category:'Мебел',city:'Ваҳдат',phone:'',description:'Намунаи намоишӣ',emoji:'🛋️',demo:true,created:1}
+];
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let ads=read('bozor_ads',[]), favorites=read('bozor_favorites',[]), view='all', category='Ҳама';
+const $=id=>document.getElementById(id);
+const money=n=>Number(n)>0?Number(n).toLocaleString('tg-TJ')+' сомонӣ':'Нарх мувофиқа мешавад';
+function render(){let q=$('search').value.trim().toLowerCase();let list=[...ads,...seed].filter(a=>(category==='Ҳама'||a.category===category)&&(view!=='favorites'||favorites.includes(a.id))&&(view!=='mine'||!a.demo)&&(a.name+' '+a.city+' '+a.category+' '+(a.description||'')).toLowerCase().includes(q));if($('sort').value==='cheap')list.sort((a,b)=>(a.price||0)-(b.price||0));if($('sort').value==='expensive')list.sort((a,b)=>(b.price||0)-(a.price||0));else if($('sort').value==='new')list.sort((a,b)=>(b.created||0)-(a.created||0));$('listTitle').textContent=view==='favorites'?'Дӯстдоштаҳо':view==='mine'?'Эълонҳои ман':'Эълонҳо';$('cards').innerHTML=list.length?list.map(a=>'<article class="item"><div class="photo">'+(a.emoji||'📦')+'</div><div class="info"><div class="price">'+money(a.price)+'</div><div class="name">'+escapeHtml(a.name)+'</div><div class="place">📍 '+escapeHtml(a.city)+' · '+escapeHtml(a.category)+'</div><div class="item-actions"><button data-detail="'+a.id+'">Маълумот</button><button data-fav="'+a.id+'">'+(favorites.includes(a.id)?'♥':'♡')+'</button></div></div></article>').join(''):'<div class="empty">Эълон ёфт нашуд.<br>Эълони аввалинро худатон гузоред!</div>';}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openAd(){$('adDialog').showModal();}
+$('topPost').onclick=openAd;$('navPost').onclick=openAd;$('cancelAd').onclick=()=>$('adDialog').close();
+$('adForm').addEventListener('submit',e=>{e.preventDefault();let ad={id:'ad'+Date.now(),name:$('adName').value.trim(),price:Number($('adPrice').value)||0,category:$('adCategory').value,city:$('adCity').value.trim(),phone:$('adPhone').value.trim(),description:$('adDescription').value.trim(),emoji:({Амвол:'🏠',Мошинҳо:'🚗',Электроника:'📱',Мебел:'🛋️',Либос:'👕','Ҷойи кор':'💼',Хизматрасонӣ:'🔧'}[$('adCategory').value]||'📦'),created:Date.now()};ads.unshift(ad);localStorage.setItem('bozor_ads',JSON.stringify(ads));view='mine';category='Ҳама';document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x.dataset.cat==='Ҳама'));$('adForm').reset();$('adDialog').close();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='mine'));render();});
+$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
+$('categories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));render();});
+document.querySelector('nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render();});
+$('cards').addEventListener('click',e=>{let f=e.target.closest('[data-fav]');if(f){let id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('bozor_favorites',JSON.stringify(favorites));render();return;}let d=e.target.closest('[data-detail]');if(d){let a=[...ads,...seed].find(x=>x.id===d.dataset.detail);if(!a)return;$('detailBody').innerHTML='<h2>'+escapeHtml(a.name)+'</h2><p><b>'+money(a.price)+'</b></p><p>📍 '+escapeHtml(a.city)+' · '+escapeHtml(a.category)+'</p><p>'+escapeHtml(a.description||'Маълумоти иловагӣ нест')+'</p>'+(a.phone?'<p>☎️ <a href="tel:'+escapeHtml(a.phone)+'">'+escapeHtml(a.phone)+'</a></p>':'<p class="notice">Ин эълон намунаи намоишӣ аст.</p>')+'<div class="actions"><button class="primary" id="closeDetail">Пӯшидан</button></div>';$('detailDialog').showModal();$('closeDetail').onclick=()=>$('detailDialog').close();}});
+render();
+</script>
+</body></html>
