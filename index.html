@@ -49,7 +49,7 @@ const seed=[
 {id:'demo3',name:'Телефон ва техника',price:0,category:'Электроника',city:'Тоҷикистон',phone:'',description:'Намунаи намоишӣ',emoji:'📱',demo:true,created:2},
 {id:'demo4',name:'Мебел барои хона',price:0,category:'Мебел',city:'Ваҳдат',phone:'',description:'Намунаи намоишӣ',emoji:'🛋️',demo:true,created:1}
 ];
-let ads=[],mine=[],favorites=(()=>{try{return JSON.parse(localStorage.getItem('bozor_favorites'))||[]}catch{return[]}})(),view='all',category='Ҳама',user=null,registerMode=false;
+let ads=[],mine=[],favorites=(()=>{try{return JSON.parse(localStorage.getItem('bozor_favorites'))||[]}catch{return[]}})(),view='all',category='Ҳама',user=null,registerMode=false,postAfterLogin=false;
 const $=id=>document.getElementById(id), money=n=>Number(n)>0?Number(n).toLocaleString('tg-TJ')+' сомонӣ':'Нарх мувофиқа мешавад';
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(){
@@ -68,18 +68,20 @@ async function refreshAds(){
  }catch(e){console.error(e);$('cards').innerHTML='<div class="empty">Пайвастшавӣ ба база омода нест. Лутфан баъдтар кӯшиш кунед.</div>';return;}
  render();
 }
-function openAuth(){registerMode=false;$('authTitle').textContent='Воридшавӣ';$('authToggle').textContent='Сохтани ҳисоб';$('authForm').querySelector('button[type=submit]').textContent='Ворид шудан';$('authMessage').textContent='Бо почтаи электронӣ ворид шавед ё ҳисоби нав созед.';$('authDialog').showModal();}
-function openAd(){if(!user){openAuth();$('authMessage').textContent='Барои гузоштани эълон аввал ворид шавед.';return;}$('adDialog').showModal();}
-$('topPost').onclick=openAd;$('navPost').onclick=openAd;$('cancelAd').onclick=()=>$('adDialog').close();
+function showDialog(id){const d=$(id);if(!d)return;try{if(!d.open&&typeof d.showModal==='function')d.showModal();else if(!d.open)d.setAttribute('open','');}catch(e){d.setAttribute('open','');}}
+function closeDialog(id){const d=$(id);if(!d)return;try{if(typeof d.close==='function')d.close();else d.removeAttribute('open');}catch(e){d.removeAttribute('open');}}
+function openAuth(){registerMode=false;$('authTitle').textContent='Воридшавӣ';$('authToggle').textContent='Сохтани ҳисоб';$('authForm').querySelector('button[type=submit]').textContent='Ворид шудан';$('authMessage').textContent='Бо почтаи электронӣ ворид шавед ё ҳисоби нав созед.';showDialog('authDialog');}
+function openAd(){user=auth.currentUser||user;if(!user){postAfterLogin=true;openAuth();$('authMessage').textContent='Барои гузоштани эълон аввал ворид шавед.';return;}postAfterLogin=false;showDialog('adDialog');}
+$('topPost').addEventListener('click',e=>{e.preventDefault();openAd();});$('navPost').addEventListener('click',e=>{e.preventDefault();openAd();});$('cancelAd').addEventListener('click',()=>closeDialog('adDialog'));
 $('accountBtn').onclick=()=>{if(user){if(confirm('Аз ҳисоб баромадан?'))auth.signOut();}else openAuth();};
 $('authClose').onclick=()=>$('authDialog').close();
 $('authToggle').onclick=()=>{registerMode=!registerMode;$('authTitle').textContent=registerMode?'Сохтани ҳисоб':'Воридшавӣ';$('authToggle').textContent=registerMode?'Ман ҳисоб дорам':'Сохтани ҳисоб';$('authForm').querySelector('button[type=submit]').textContent=registerMode?'Сабти ном':'Ворид шудан';};
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value;try{if(registerMode)await auth.createUserWithEmailAndPassword(email,password);else await auth.signInWithEmailAndPassword(email,password);$('authDialog').close();}catch(err){$('authMessage').textContent=err.message;}});
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value;try{const credential=registerMode?await auth.createUserWithEmailAndPassword(email,password):await auth.signInWithEmailAndPassword(email,password);user=credential.user;$('accountBtn').textContent='Баромадан';closeDialog('authDialog');if(postAfterLogin){postAfterLogin=false;showDialog('adDialog');}}catch(err){$('authMessage').textContent=err.message;}});
 $('adForm').addEventListener('submit',async e=>{e.preventDefault();if(!user){openAuth();return;}let ad={name:$('adName').value.trim(),price:Number($('adPrice').value)||0,category:$('adCategory').value,city:$('adCity').value.trim(),phone:$('adPhone').value.trim(),description:$('adDescription').value.trim(),emoji:({Амвол:'🏠',Мошинҳо:'🚗',Электроника:'📱',Мебел:'🛋️',Либос:'👕','Ҷойи кор':'💼',Хизматрасонӣ:'🔧'}[$('adCategory').value]||'📦'),ownerUid:user.uid,status:'pending',created:Date.now()};try{await db.collection('listings').add(ad);$('adForm').reset();$('adDialog').close();view='mine';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='mine'));await refreshAds();alert('Эълон қабул шуд ва пас аз санҷиш нашр мешавад.');}catch(err){alert('Хато ҳангоми нигоҳдорӣ: '+err.message);}});
 $('search').addEventListener('input',render);$('sort').addEventListener('change',render);
 $('categories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));render();});
 document.querySelector('nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render();});
 $('cards').addEventListener('click',e=>{let f=e.target.closest('[data-fav]');if(f){let id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('bozor_favorites',JSON.stringify(favorites));render();return;}let d=e.target.closest('[data-detail]');if(d){let a=[...ads,...mine,...seed].find(x=>x.id===d.dataset.detail);if(!a)return;$('detailBody').innerHTML='<h2>'+escapeHtml(a.name)+'</h2><p><b>'+money(a.price)+'</b></p><p>📍 '+escapeHtml(a.city)+' · '+escapeHtml(a.category)+'</p><p>'+escapeHtml(a.description||'Маълумоти иловагӣ нест')+'</p>'+(a.phone?'<p>☎️ <a href="tel:'+escapeHtml(a.phone)+'">'+escapeHtml(a.phone)+'</a></p>':'')+'<div class="actions"><button class="primary" id="closeDetail">Пӯшидан</button></div>';$('detailDialog').showModal();$('closeDetail').onclick=()=>$('detailDialog').close();}});
-auth.onAuthStateChanged(async u=>{user=u;$('accountBtn').textContent=u?'Баромадан':'Воридшавӣ';await refreshAds();});
+auth.onAuthStateChanged(async u=>{user=u;$('accountBtn').textContent=u?'Баромадан':'Воридшавӣ';if(u&&postAfterLogin){postAfterLogin=false;showDialog('adDialog');}await refreshAds();});
 </script>
 </body></html>
