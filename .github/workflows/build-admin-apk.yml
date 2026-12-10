@@ -1,0 +1,59 @@
+name: Build BOZOR TJ Admin APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "admin.html"
+      - ".github/workflows/build-admin-apk.yml"
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-admin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Android
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - name: Prepare admin app
+        run: |
+          mkdir -p www
+          cp admin.html www/index.html
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/android@7
+          npm install --save-dev @capacitor/cli@7
+          echo '{"appId":"tj.bozor.admin","appName":"BOZOR TJ Admin","webDir":"www"}' > capacitor.config.json
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Admin APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Admin APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BOZOR-TJ-ADMIN-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
