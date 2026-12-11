@@ -65,7 +65,12 @@ async function refreshAds(){
   ads=pub.docs.map(d=>({id:d.id,...d.data()}));
   mine=[];
   if(user){const own=await db.collection('listings').where('ownerUid','==',user.uid).get();mine=own.docs.map(d=>({id:d.id,...d.data()}));}
- }catch(e){console.error(e);$('cards').innerHTML='<div class="empty">Пайвастшавӣ ба база омода нест. Лутфан баъдтар кӯшиш кунед.</div>';return;}
+ }catch(e){
+  console.error('BOZOR TJ: хатои Firestore:',e);
+  ads=[];
+  mine=[];
+ }
+ // Ҳатто агар база дастнорас бошад, эълонҳои намунавӣ бояд намоён бошанд.
  render();
 }
 function showDialog(id){const d=$(id);if(!d)return;try{if(!d.open&&typeof d.showModal==='function')d.showModal();else if(!d.open)d.setAttribute('open','');}catch(e){d.setAttribute('open','');}}
