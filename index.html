@@ -71,7 +71,7 @@ dialog{border:0;border-radius:18px;width:min(92%,480px);padding:0;box-shadow:0 1
 <section class="ad-step" data-step="3" hidden><h2>Суратҳои мол</h2><p class="wizard-help">То 5 сурат илова кунед. Сурат ба харидор барои шинохтани мол ёрӣ медиҳад.</p><div class="field"><label for="adPhotos">Интихоби суратҳо</label><input id="adPhotos" type="file" accept="image/*" multiple></div><div id="adPhotoPreview" class="photo-preview"></div><p class="notice">Суратҳо ихтиёрӣ ҳастанд. Метавонед ин қадамро гузаред.</p></section>
 <section class="ad-step" data-step="4" hidden><h2>Ҷойгиршавӣ</h2><p class="wizard-help">Эълон дар кадом шаҳр ё ноҳия аст?</p><div class="field"><label for="adCity">Шаҳр ё ноҳия</label><input id="adCity" maxlength="60" placeholder="Масалан, Душанбе" autocomplete="address-level2"></div></section>
 <section class="ad-step" data-step="5" hidden><h2>Маълумоти иловагӣ</h2><p class="wizard-help">Ҳолат, хусусиятҳо ва маълумоти муҳимро нависед.</p><div class="field"><label for="adDescription">Тавсифи эълон</label><textarea id="adDescription" maxlength="1000" placeholder="Масалан, ҳолати мол, андоза, сол, хусусиятҳо..."></textarea></div></section>
-<section class="ad-step" data-step="6" hidden><h2>Рақами тамос</h2><p class="wizard-help">Харидорон бо кадом рақам бо шумо тамос гиранд?</p><div class="field"><label for="adPhone">Рақами телефон</label><input id="adPhone" type="tel" maxlength="25" placeholder="+992 900 00 00 00"></div><p class="notice" id="adPhoneHint">Рақами тасдиқшудаи ҳисоби шумо пешниҳод мешавад. Агар хоҳед, рақами дигар нависед.</p></section>
+<section class="ad-step" data-step="6" hidden><h2>Рақами тамос</h2><p class="wizard-help">Харидорон бо рақами тасдиқшудаи ҳисоби шумо тамос мегиранд.</p><div class="field"><label for="adPhone">Рақами телефони аккаунт</label><input id="adPhone" type="tel" maxlength="25" readonly required aria-readonly="true"></div><p class="notice" id="adPhoneHint">Ин рақам аз ҳисоби тасдиқшудаи шумо гирифта мешавад ва барои эълон иваз карда намешавад. Барои истифодаи рақами дигар, аввал рақами ҳисоби худро тағйир дода, онро бо SMS тасдиқ кунед.</p></section>
 <section class="ad-step" data-step="7" hidden><h2>Санҷиши эълон</h2><p class="wizard-help">Маълумотро бодиққат бинед. Агар чизе нодуруст бошад, ба қадами пешина баргардед.</p><div class="review-list" id="adReview"></div><label class="wizard-consent"><input id="adConsent" type="checkbox"> Бале, ман маълумоти воридкардаамро тасдиқ мекунам ва розӣ ҳастам, ки эълон барои санҷиш фиристода шавад.</label></section>
 <div class="wizard-error" id="adWizardError" role="alert" hidden></div>
 <div class="wizard-actions"><button type="button" class="secondary" id="adBack" hidden>← Қафо</button><button type="button" class="primary" id="adNext">Next →</button><button type="submit" class="primary" id="adPublish" hidden>Бале, фиристодан</button></div>
@@ -141,7 +141,7 @@ function adShowStep(next){
  $('adNext').hidden=adStep===adStepCount-1;
  $('adPublish').hidden=adStep!==adStepCount-1;
  $('adWizardError').hidden=true;
- if(adStep===6&&!$('adPhone').value&&auth.currentUser?.phoneNumber)$('adPhone').value=auth.currentUser.phoneNumber;
+ if(adStep===6){$('adPhone').value=auth.currentUser?.phoneNumber||'';}
  if(adStep===7)adBuildReview();
 }
 function adValidateStep(){
@@ -150,7 +150,7 @@ function adValidateStep(){
  if(adStep===1&&!$('adNegotiable').checked&&(!adValue('adPrice')||Number(adValue('adPrice'))<0))message='Нархро нависед ё «Нарх мувофиқа мешавад»-ро интихоб кунед.';
  if(adStep===2&&!adValue('adCategory'))message='Категорияро интихоб кунед.';
  if(adStep===4&&!adValue('adCity'))message='Шаҳр ё ноҳияро нависед.';
- if(adStep===6&&!/^\+?[0-9\s()-]{9,20}$/.test(adValue('adPhone')))message='Рақами телефонро дуруст ворид кунед.';
+ if(adStep===6&&(!auth.currentUser?.phoneNumber||adValue('adPhone')!==auth.currentUser.phoneNumber))message='Рақами тасдиқшудаи аккаунти шумо ёфт нашуд. Лутфан аз нав бо телефон ворид шавед.';
  if(message){$('adWizardError').textContent=message;$('adWizardError').hidden=false;return false;}return true;
 }
 function adBuildReview(){
@@ -190,7 +190,7 @@ $('adForm').addEventListener('submit',async e=>{e.preventDefault();if(adStep!==a
   const imageUrls=[];
   for(let i=0;i<adPhotoFiles.length;i++){const file=adPhotoFiles[i];const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const ref=storage.ref('listings/'+user.uid+'/'+Date.now()+'_'+i+'_'+safeName);const snap=await ref.put(file);imageUrls.push(await snap.ref.getDownloadURL());}
   const cat=adValue('adCategory');
-  const ad={name:adValue('adName'),price:$('adNegotiable').checked?0:Number(adValue('adPrice'))||0,priceNegotiable:$('adNegotiable').checked,category:cat,city:adValue('adCity'),phone:adValue('adPhone'),description:adValue('adDescription'),imageUrls,imageUrl:imageUrls[0]||'',ownerUid:user.uid,status:'pending',created:Date.now()};
+  const ad={name:adValue('adName'),price:$('adNegotiable').checked?0:Number(adValue('adPrice'))||0,priceNegotiable:$('adNegotiable').checked,category:cat,city:adValue('adCity'),phone:auth.currentUser.phoneNumber,description:adValue('adDescription'),imageUrls,imageUrl:imageUrls[0]||'',ownerUid:user.uid,status:'pending',created:Date.now()};
   await db.collection('listings').add(ad);closeDialog('adDialog');adResetWizard();view='mine';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='mine'));await refreshAds();alert('Эълон қабул шуд. Пас аз санҷиши мудир нашр мешавад.');
  }catch(err){$('adWizardError').textContent='Эълон нигоҳ дошта нашуд: '+(err.message||'Хатои номаълум')+'. Агар сурат илова кардед, иҷозати Firebase Storage-ро низ санҷидан лозим аст.';$('adWizardError').hidden=false;btn.disabled=false;btn.textContent='Бале, фиристодан';}
 });
