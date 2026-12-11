@@ -41,6 +41,17 @@ jobs:
           npm init -y
           npm install @capacitor/core@7 @capacitor/android@7
           npm install --save-dev @capacitor/cli@7
+
+          npm install firebase@10.14.1 esbuild
+          cat > firebase-entry.js <<'EOF'
+          import firebase from 'firebase/compat/app';
+          import 'firebase/compat/auth';
+          import 'firebase/compat/firestore';
+          window.firebase = firebase;
+          EOF
+          npx esbuild firebase-entry.js --bundle --format=iife --outfile=www/firebase-bundle.js
+          sed -i '/<script src="https:\/\/www.gstatic.com\/firebasejs\/10.14.1\/firebase-.*-compat.js"><\/script>/d' www/index.html
+          sed -i 's#</head>#<script src="./firebase-bundle.js"></script>\n</head>#' www/index.html
           echo '{"appId":"tj.bozor.app","appName":"BOZOR TJ","webDir":"www"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
