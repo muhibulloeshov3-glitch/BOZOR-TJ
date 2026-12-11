@@ -1,15 +1,303 @@
+
 <!DOCTYPE html>
-<html lang="tg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>BOZOR TJ — Панели соҳиб</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f2f6f3;color:#17231d;font-family:Arial,sans-serif;padding:20px}.wrap{max-width:760px;margin:24px auto}.box{background:#fff;border:1px solid #e1e9e3;border-radius:18px;padding:22px;margin-bottom:16px}.logo{font-size:22px;font-weight:bold;color:#087f5b}h1{font-size:22px}p{line-height:1.6;color:#65756b}.warn{background:#fff5df;border-radius:10px;padding:12px;color:#78530c;font-size:13px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}.field input{width:100%;border:1px solid #dce5df;border-radius:10px;padding:12px;font:inherit}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:bold;background:#087f5b;color:white;cursor:pointer}.btn.alt{background:#edf2ee;color:#17231d}.btn.danger{background:#a52c2c}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.listing{border:1px solid #e1e9e3;border-radius:12px;padding:14px;margin:12px 0}.muted{font-size:12px;color:#718078}a{color:#087f5b}
-</style></head><body><main class="wrap"><section class="box"><div class="logo">BOZOR TJ 🇹🇯</div><h1>Панели идоракунии соҳиб</h1><p id="status">Пайвастшавӣ ба Firebase...</p><div id="login" hidden><form id="loginForm"><div class="field"><label for="email">Почтаи электронӣ</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">Парол</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn">Ворид шудан</button><button class="btn alt" type="button" id="forgotPassword" style="margin-left:8px">Паролро фаромӯш кардед?</button></form></div><div id="admin" hidden><p id="identity"></p><div class="actions"><button class="btn alt" id="refresh">Навсозӣ</button><button class="btn danger" id="logout">Баромадан</button><a class="btn alt" href="./">Сомона</a></div></div></section><section class="box" id="queue" hidden><h2>Эълонҳои интизори тасдиқ</h2><div id="items"></div></section><section class="box"><div class="warn">Амният: ҳуқуқи админ дар Firestore санҷида мешавад. Танҳо UID-и соҳиби сайт, ки дар коллексияи admins сабт шудааст, метавонад эълонҳоро тасдиқ ё нест кунад. Паролро ба касе нафиристед.</div></section></main>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
-firebase.initializeApp({apiKey:"AIzaSyAhwIC2PmfBaFABKZEw6fzjGaltvFV5JxY",authDomain:"bozor-tj-113bd.firebaseapp.com",projectId:"bozor-tj-113bd",storageBucket:"bozor-tj-113bd.firebasestorage.app",messagingSenderId:"37878350722",appId:"1:37878350722:web:245275ffe1028d8dfcc59b"});
-const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);}catch(err){$('status').textContent='Хатои воридшавӣ: '+err.message;}});
-$('forgotPassword').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){$('status').textContent='Аввал почтаи электрониро нависед.';$('email').focus();return;}try{await auth.sendPasswordResetEmail(email);$('status').textContent='Силкаи барқарор кардани парол ба почтаи шумо фиристода шуд. Почтаро санҷед.';}catch(err){$('status').textContent='Хатои фиристодани почта: '+err.message;}});
-$('logout').onclick=()=>auth.signOut();$('refresh').onclick=loadQueue;
-async function loadQueue(){try{const snap=await db.collection('listings').where('status','==','pending').get();$('items').innerHTML=snap.empty?'<p>Эълони интизор нест.</p>':snap.docs.map(d=>{const a=d.data();return '<article class="listing"><b>'+safe(a.name)+'</b><p>'+safe(a.price)+' сомонӣ · '+safe(a.category)+' · '+safe(a.city)+'</p><p>'+safe(a.description)+'</p><p class="muted">UID: '+safe(a.ownerUid)+'</p><div class="actions"><button class="btn" data-approve="'+d.id+'">Тасдиқ ва нашр</button><button class="btn danger" data-delete="'+d.id+'">Нест кардан</button></div></article>';}).join('');}catch(e){$('items').textContent='Хато: '+e.message;}}
-$('items').addEventListener('click',async e=>{const a=e.target.closest('[data-approve]'),d=e.target.closest('[data-delete]');try{if(a){await db.collection('listings').doc(a.dataset.approve).update({status:'approved'});await loadQueue();}if(d){if(confirm('Ин эълон нест карда шавад?')){await db.collection('listings').doc(d.dataset.delete).delete();await loadQueue();}}}catch(err){alert('Амалиёт иҷозат дода нашуд: '+err.message);}});
-auth.onAuthStateChanged(async user=>{if(!user){$('login').hidden=false;$('admin').hidden=true;$('queue').hidden=true;$('status').textContent='Барои идоракунӣ ворид шавед.';return;}$('login').hidden=true;$('status').textContent='Санҷиши ҳуқуқи соҳиб...';try{const doc=await db.collection('admins').doc(user.uid).get();if(!doc.exists){$('admin').hidden=true;$('queue').hidden=true;$('status').textContent='Дастрасӣ рад шуд. Ин ҳисоб соҳиби сайт нест.';return;}$('status').textContent='Дастрасии соҳиби сайт тасдиқ шуд.';$('identity').textContent='Воридшуда: '+user.email;$('admin').hidden=false;$('queue').hidden=false;await loadQueue();}catch(e){$('status').textContent='Хатои санҷиши ҳуқуқ: '+e.message;}});
-</script></body></html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BOZOR TJ — Админ</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#f2f6f3;color:#17231d;font-family:Arial,sans-serif}
+.wrap{max-width:760px;margin:24px auto}
+.box{background:white;border:1px solid #e1e9e3;border-radius:18px;padding:22px;margin-bottom:16px}
+.logo{font-size:25px;font-weight:bold;color:#087f5b}
+h1{font-size:22px}
+p{line-height:1.6;color:#65756b}
+.field{margin:14px 0}
+.field label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
+.field input{width:100%;padding:13px;border:1px solid #dce5df;border-radius:10px;font-size:16px}
+.btn{border:0;border-radius:10px;padding:13px 16px;font-weight:bold;background:#087f5b;color:white;cursor:pointer;font-size:14px}
+.btn:disabled{opacity:.6}
+.btn.alt{background:#edf2ee;color:#17231d}
+.btn.danger{background:#a52c2c}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.notice{background:#eaf6ef;color:#17633e;border-radius:10px;padding:12px;margin-top:12px;overflow-wrap:anywhere}
+.error{background:#fff0ed;color:#a52c2c}
+.warn{background:#fff5df;border-radius:10px;padding:12px;color:#78530c;font-size:13px}
+.listing{border:1px solid #e1e9e3;border-radius:12px;padding:14px;margin:12px 0}
+.muted{font-size:12px;color:#718078}
+a{color:#087f5b}
+[hidden]{display:none!important}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<section class="box">
+<div class="logo">BOZOR TJ 🇹🇯</div>
+<h1>Панели идоракунии соҳиб</h1>
+
+<p id="status">Пайвастшавӣ ба Firebase...</p>
+
+<div id="login" hidden>
+<form id="loginForm">
+
+<div class="field">
+<label for="email">Почтаи электронӣ</label>
+<input id="email" type="email" required
+autocomplete="username"
+placeholder="example@gmail.com">
+</div>
+
+<div class="field">
+<label for="password">Парол</label>
+<input id="password" type="password" required
+autocomplete="current-password"
+placeholder="Пароли худро нависед">
+</div>
+
+<div class="actions">
+<button class="btn" id="loginBtn" type="submit">
+Ворид шудан
+</button>
+
+<button class="btn alt" id="forgotPassword" type="button">
+Забыли пароль?
+</button>
+</div>
+</form>
+</div>
+
+<div id="admin" hidden>
+<p id="identity"></p>
+<div class="actions">
+<button class="btn alt" id="refresh">Навсозӣ</button>
+<button class="btn danger" id="logout">Баромадан</button>
+<a class="btn alt" href="./">Сомона</a>
+</div>
+</div>
+
+<div id="message" hidden></div>
+</section>
+
+<section class="box" id="queue" hidden>
+<h2>Эълонҳои интизори тасдиқ</h2>
+<div id="items"></div>
+</section>
+
+<section class="box">
+<div class="warn">
+Амният: ҳуқуқи админ дар Firestore санҷида мешавад.
+Танҳо ҳисобе, ки UID-и он дар коллексияи admins сабт шудааст,
+метавонад эълонҳоро идора кунад.
+</div>
+</section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+firebase.initializeApp({
+ apiKey:"AIzaSyAhwIC2PmfBaFABKZEw6fzjGaltvFV5JxY",
+ authDomain:"bozor-tj-113bd.firebaseapp.com",
+ projectId:"bozor-tj-113bd",
+ storageBucket:"bozor-tj-113bd.firebasestorage.app",
+ messagingSenderId:"37878350722",
+ appId:"1:37878350722:web:245275ffe1028d8dfcc59b"
+});
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+const $=id=>document.getElementById(id);
+
+function safe(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+ }[c]));
+}
+
+function showMessage(text,error=false){
+ $('message').hidden=false;
+ $('message').className=error?'notice error':'notice';
+ $('message').textContent=text;
+}
+
+function hideMessage(){
+ $('message').hidden=true;
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ hideMessage();
+
+ const email=$('email').value.trim();
+ const password=$('password').value;
+
+ $('loginBtn').disabled=true;
+ $('loginBtn').textContent='Интизор шавед...';
+
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(err){
+  showMessage('Хатои воридшавӣ: '+err.message,true);
+ }finally{
+  $('loginBtn').disabled=false;
+  $('loginBtn').textContent='Ворид шудан';
+ }
+});
+
+$('forgotPassword').addEventListener('click',async()=>{
+ hideMessage();
+
+ const email=$('email').value.trim();
+
+ if(!email){
+  showMessage('Аввал почтаи электрониро нависед.',true);
+  $('email').focus();
+  return;
+ }
+
+ const btn=$('forgotPassword');
+ btn.disabled=true;
+ btn.textContent='Фиристода мешавад...';
+
+ try{
+  await auth.sendPasswordResetEmail(email);
+  showMessage('Пайванди барқароркунии парол фиристода шуд. Почтаи худро санҷед.');
+ }catch(err){
+  let msg=err.message;
+
+  if(err.code==='auth/user-not-found'){
+   msg='Ин почта дар Firebase сабт нашудааст.';
+  }else if(err.code==='auth/invalid-email'){
+   msg='Почтаи электронӣ нодуруст аст.';
+  }else if(err.code==='auth/too-many-requests'){
+   msg='Дархостҳо зиёд шуданд. Каме интизор шавед.';
+  }else if(err.code==='auth/unauthorized-continue-uri'){
+   msg='Домени сайт дар Firebase иҷозат дода нашудааст.';
+  }
+
+  showMessage('Хато: '+msg,true);
+ }finally{
+  btn.disabled=false;
+  btn.textContent='Забыли пароль?';
+ }
+});
+
+$('logout').onclick=async()=>{
+ try{
+  await auth.signOut();
+ }catch(e){
+  showMessage('Хатои баромадан: '+e.message,true);
+ }
+};
+
+$('refresh').onclick=loadQueue;
+
+async function loadQueue(){
+ $('items').textContent='Боргирӣ...';
+
+ try{
+  const snap=await db.collection('listings')
+   .where('status','==','pending').get();
+
+  if(snap.empty){
+   $('items').innerHTML='<p>Эълони интизор нест.</p>';
+   return;
+  }
+
+  $('items').innerHTML=snap.docs.map(d=>{
+   const a=d.data();
+
+   return `
+   <article class="listing">
+    <b>${safe(a.name)}</b>
+    <p>${safe(a.price)} сомонӣ · ${safe(a.category)} · ${safe(a.city)}</p>
+    <p>${safe(a.description)}</p>
+    <p class="muted">UID: ${safe(a.ownerUid)}</p>
+    <div class="actions">
+     <button class="btn" data-approve="${safe(d.id)}">
+      Тасдиқ ва нашр
+     </button>
+     <button class="btn danger" data-delete="${safe(d.id)}">
+      Нест кардан
+     </button>
+    </div>
+   </article>`;
+  }).join('');
+
+ }catch(e){
+  $('items').textContent='Хато: '+e.message;
+ }
+}
+
+$('items').addEventListener('click',async e=>{
+ const approve=e.target.closest('[data-approve]');
+ const del=e.target.closest('[data-delete]');
+
+ try{
+  if(approve){
+   await db.collection('listings')
+    .doc(approve.dataset.approve)
+    .update({status:'approved'});
+   await loadQueue();
+  }
+
+  if(del){
+   if(confirm('Ин эълон нест карда шавад?')){
+    await db.collection('listings')
+     .doc(del.dataset.delete).delete();
+    await loadQueue();
+   }
+  }
+ }catch(err){
+  alert('Амалиёт иҷозат дода нашуд: '+err.message);
+ }
+});
+
+auth.onAuthStateChanged(async user=>{
+ if(!user){
+  $('login').hidden=false;
+  $('admin').hidden=true;
+  $('queue').hidden=true;
+  $('status').textContent='Барои идоракунӣ ворид шавед.';
+  return;
+ }
+
+ $('login').hidden=true;
+ $('status').textContent='Санҷиши ҳуқуқи соҳиб...';
+
+ try{
+  const doc=await db.collection('admins').doc(user.uid).get();
+
+  if(!doc.exists){
+   await auth.signOut();
+   $('status').textContent='Дастрасӣ рад шуд. Ин ҳисоб админ нест.';
+   return;
+  }
+
+  $('status').textContent='Дастрасии соҳиб тасдиқ шуд.';
+  $('identity').textContent='Воридшуда: '+user.email;
+  $('admin').hidden=false;
+  $('queue').hidden=false;
+
+  await loadQueue();
+
+ }catch(e){
+  $('status').textContent='Хатои санҷиши ҳуқуқ: '+e.message;
+ }
+});
+</script>
+
+</body>
+</html>
