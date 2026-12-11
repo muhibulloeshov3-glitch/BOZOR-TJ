@@ -47,6 +47,7 @@ jobs:
           import firebase from 'firebase/compat/app';
           import 'firebase/compat/auth';
           import 'firebase/compat/firestore';
+          import 'firebase/compat/storage';
           window.firebase = firebase;
           EOF
           npx esbuild firebase-entry.js --bundle --format=iife --outfile=www/firebase-bundle.js
