@@ -10,7 +10,7 @@
 :root{--green:#087f5b;--dark:#07533f;--bg:#f3f6f4;--ink:#17231d;--muted:#718078;--line:#e3eae5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;padding-bottom:84px}
 header{background:linear-gradient(130deg,var(--dark),#0c9569);color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px}
-.top,main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:800;letter-spacing:.3px}.tag{font-size:12px;opacity:.9;margin-top:5px}.post-top{background:#fff;color:var(--green);border:0;border-radius:11px;padding:11px 13px;font-weight:bold}
+.top,main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between}.brand-logo{width:68px;height:68px;object-fit:cover;border-radius:12px;display:block}.brand{font-size:25px;font-weight:800;letter-spacing:.3px}.tag{font-size:12px;opacity:.9;margin-top:5px}.post-top{background:#fff;color:var(--green);border:0;border-radius:11px;padding:11px 13px;font-weight:bold}
 .search{max-width:760px;margin:17px auto 0;background:#fff;border-radius:13px;display:flex;align-items:center;padding:0 13px;color:#718078}.search input{width:100%;border:0;outline:0;padding:14px 9px;font-size:15px}
 main{padding:16px}.heading{font-size:18px;font-weight:800;margin:18px 0 12px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 3px;text-align:center;font-size:12px;font-weight:bold;color:var(--ink);cursor:pointer}.cat span{display:block;font-size:25px;margin-bottom:7px}.cat.active{border:2px solid var(--green);background:#eaf6f0;color:var(--green)}
 .banner{background:linear-gradient(115deg,#075c45,#15966b);color:white;padding:19px;border-radius:17px;margin-top:17px}.banner strong{font-size:18px}.banner p{font-size:13px;line-height:1.5;margin-bottom:0}
@@ -22,7 +22,7 @@ dialog{border:0;border-radius:18px;width:min(92%,480px);padding:0;box-shadow:0 1
 </style>
 </head>
 <body>
-<header><div class="top"><div><div class="brand">BOZOR TJ 🇹🇯</div><div class="tag">Бозори рақамии Тоҷикистон</div></div><div style="display:flex;gap:7px;align-items:center"><button class="post-top" id="accountBtn">Воридшавӣ</button><button class="post-top" id="topPost">＋ Эълон</button></div></div><div class="search">⌕ <input id="search" type="search" placeholder="Чӣ меҷӯед? Масалан, мошин..."></div></header>
+<header><div class="top"><div><img class="brand-logo" src="./assets/bozor-logo.jpg" alt="BOZOR TJ" /><div class="tag">Бозори рақамии Тоҷикистон</div></div><div style="display:flex;gap:7px;align-items:center"><button class="post-top" id="accountBtn">Воридшавӣ</button><button class="post-top" id="topPost">＋ Эълон</button></div></div><div class="search">⌕ <input id="search" type="search" placeholder="Чӣ меҷӯед? Масалан, мошин..."></div></header>
 <main>
 <div class="heading">Категорияҳо</div>
 <section class="categories" id="categories">
