@@ -53,6 +53,30 @@ body{color:#101a33}
 :root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select{background:#111827;color:#edf2ff;border-color:#475569}
 :root[data-theme="green"]{--blue:#087f5b;--blue2:#0b9a6d;--bg:#effaf4;--line:#cfe9da;--green:#087f5b}
 
+
+/* BOZOR TJ settings: clean monochrome page */
+#settingsDialog.settings-page{width:100%;height:100dvh;max-width:none;max-height:100dvh;margin:0;border-radius:0;background:#090b0f;color:#f7f8fa}
+#settingsDialog.settings-page::backdrop{background:#000}
+.settings-shell{min-height:100%;max-width:680px;margin:auto;padding:24px 18px 34px;background:#090b0f;color:#f7f8fa}
+.settings-head{display:flex;align-items:center;gap:14px;padding:8px 0 25px;border-bottom:1px solid #252a32}
+.settings-back{width:42px;height:42px;border:1px solid #343a44;border-radius:13px;background:#151920;color:#fff;font-size:30px;line-height:1}
+.settings-head h2{margin:0;font-size:23px;color:#fff}.settings-head p{margin:4px 0 0;color:#929aa6;font-size:12px}
+.settings-group{margin-top:24px;padding:16px;border:1px solid #282e37;border-radius:17px;background:#11151b}
+.settings-label{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#8d96a3;margin-bottom:12px}
+.settings-row{display:flex;align-items:center;gap:12px;min-width:0}
+.settings-symbol{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:#202630;color:#dce2eb;font-size:19px;font-weight:700}
+.settings-copy{flex:1;min-width:0}.settings-copy b{display:block;color:#f4f6f8;font-size:14px}.settings-copy small{display:block;color:#929aa6;font-size:11px;line-height:1.4;margin-top:4px}
+.settings-row select{max-width:132px;min-width:95px;border:1px solid #343c47;border-radius:10px;padding:9px 7px;background:#090d12;color:#f7f8fa;font-size:12px}
+.settings-danger{border-color:#443039}.settings-danger .settings-symbol{background:#2a2024;color:#e5b7c0}.settings-danger .settings-row button{border:1px solid #62404a;border-radius:10px;background:#24191e;color:#e9c0c8;padding:9px 11px;font-weight:700;font-size:12px}
+.settings-note{margin:12px 0 0;color:#929aa6;font-size:11px;line-height:1.5}
+.settings-footer{position:sticky;bottom:0;padding:18px 0 0;background:linear-gradient(transparent,#090b0f 24%)}
+.settings-save{width:100%;border:0;border-radius:12px;padding:14px;background:#2767c9;color:#fff;font-weight:800;font-size:14px}
+:root[data-theme="dark"]{--blue:#2767c9;--bg:#090b0f;--line:#292f38;--ink:#f4f6f8;--muted:#929aa6}
+:root[data-theme="dark"] body,:root[data-theme="dark"] header,:root[data-theme="dark"] nav,:root[data-theme="dark"] .profile-user,:root[data-theme="dark"] .profile-menu,:root[data-theme="dark"] .profile-menu-row,:root[data-theme="dark"] .profile-stat,:root[data-theme="dark"] .item,:root[data-theme="dark"] .search,:root[data-theme="dark"] .cat{background:#11151b;color:#f4f6f8;border-color:#292f38}
+:root[data-theme="dark"] .profile-menu-row{background:#11151b;color:#f4f6f8}
+:root[data-theme="dark"] .profile-menu-row i{color:#929aa6}
+:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select{background:#11151b;color:#f4f6f8;border-color:#343c47}
+
 </style>
 </head>
 <body>
@@ -105,12 +129,13 @@ body{color:#101a33}
 </form></dialog><dialog id="authDialog"><form class="modal" id="authForm"><h2 id="authTitle">Воридшавӣ бо телефон</h2><div class="field" id="phoneField"><label for="authPhone">Рақами телефон</label><input id="authPhone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+992 900 00 00 00"></div><div id="recaptcha-container"></div><div class="field" id="otpField" hidden><label for="authOtp">SMS-коди 6-рақама</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></div><p class="notice" id="authMessage">Рақами телефонро бо рамзи кишвар ворид кунед. Барои Тоҷикистон: +992.</p><div class="actions"><button type="button" class="secondary" id="changePhone" hidden>Тағйири рақам</button><button class="primary" id="authSubmit" type="submit">Ирсоли SMS-код</button></div><div class="actions"><button type="button" class="secondary" id="authClose">Пӯшидан</button></div></form></dialog>
 <dialog id="nameDialog"><form class="modal" id="nameForm"><h2>Хуш омадед ба BOZOR TJ!</h2><p class="wizard-help">Барои анҷом додани сабти ном ном ва насабатонро нависед. Ин ном дар чат ба дигар истифодабарандагон нишон дода мешавад.</p><div class="field"><label for="displayName">Ному насаб</label><input id="displayName" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Масалан, Муҳаммад Раҳимов"></div><p class="notice">Рақами телефони шумо махфӣ мемонад ва дар чат нишон дода намешавад.</p><div class="actions"><button class="primary" id="saveDisplayName" type="submit">Сабт кардан ва идома</button></div><p id="nameError" class="notice" hidden></p></form></dialog>
 
-<dialog id="settingsDialog"><div class="modal">
-<h2>Настройка</h2>
-<div class="field"><label for="appLanguage">Забон</label><select id="appLanguage"><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option><option value="en">English</option></select></div>
-<div class="field"><label for="appTheme">Намуди зоҳирӣ</label><select id="appTheme"><option value="light">Равшан</option><option value="dark">Тира</option><option value="green">Сабз</option></select></div>
-<p class="notice">Интихоби забон нигоҳ дошта мешавад. Тарҷумаи пурраи ҳамаи саҳифаҳо марҳила ба марҳила илова мешавад.</p>
-<div class="actions"><button type="button" class="primary" id="saveSettings">Сабт кардан</button><button type="button" class="secondary" id="closeSettings">Пӯшидан</button></div>
+<dialog id="settingsDialog" class="settings-page"><div class="settings-shell">
+<div class="settings-head"><button type="button" id="closeSettings" class="settings-back" aria-label="Бозгашт">‹</button><div><h2>Танзимот</h2><p>Идоракунии барнома</p></div></div>
+<section class="settings-group"><div class="settings-label">ЗАБОН</div><div class="settings-row"><span class="settings-symbol">文</span><div class="settings-copy"><b>Забони барнома</b><small>Забони дилхоҳро интихоб кунед</small></div><select id="appLanguage"><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option><option value="en">English</option></select></div></section>
+<section class="settings-group"><div class="settings-label">КУРС</div><div class="settings-row"><span class="settings-symbol">$</span><div class="settings-copy"><b>Асъори намоиш</b><small>Нархҳо бо кадом асъор нишон дода шаванд</small></div><select id="appCurrency"><option value="TJS">Сомонӣ (TJS)</option><option value="USD">Доллар (USD)</option><option value="RUB">Рубл (RUB)</option></select></div></section>
+<section class="settings-group"><div class="settings-label">ВНЕШНИЙ ВИД</div><div class="settings-row"><span class="settings-symbol">◐</span><div class="settings-copy"><b>Намуди зоҳирӣ</b><small>Ранги барномаро интихоб кунед</small></div><select id="appTheme"><option value="dark">Сиёҳ</option><option value="light">Сафед</option><option value="green">Сабз</option></select></div></section>
+<section class="settings-group settings-danger"><div class="settings-label">ҲИСОБ</div><div class="settings-row"><span class="settings-symbol">!</span><div class="settings-copy"><b>Удалить аккаунт</b><small>Дархости нест кардани ҳисоби шумо</small></div><button type="button" id="requestAccountDelete">Дархост</button></div><p class="settings-note">Пеш аз нест кардан, дархост тасдиқ карда мешавад. Несткунии пурраи ҳисоб бояд аз ҷониби мудир анҷом дода шавад.</p></section>
+<div class="settings-footer"><button type="button" class="settings-save" id="saveSettings">Сабт кардан</button></div>
 </div></dialog>
 <dialog id="personalDialog"><form class="modal" id="personalForm">
 <h2>Маълумоти шахсӣ</h2>
@@ -195,7 +220,8 @@ let confirmationResult=null,recaptchaVerifier=null,authStep='phone';
 
 function openSettings(){
  $('appLanguage').value=localStorage.getItem('bozor_language')||'tg';
- $('appTheme').value=localStorage.getItem('bozor_theme')||'light';
+ $('appTheme').value=localStorage.getItem('bozor_theme')||'dark';
+ $('appCurrency').value=localStorage.getItem('bozor_currency')||'TJS';
  showDialog('settingsDialog');
 }
 function openPersonal(){
@@ -208,17 +234,19 @@ function openPersonal(){
 function applyTheme(theme){
  document.documentElement.dataset.theme=['dark','green'].includes(theme)?theme:'light';
 }
-applyTheme(localStorage.getItem('bozor_theme')||'light');
+applyTheme(localStorage.getItem('bozor_theme')||'dark');
 $('saveSettings').onclick=()=>{
- const lang=$('appLanguage').value, theme=$('appTheme').value;
+ const lang=$('appLanguage').value, theme=$('appTheme').value, currency=$('appCurrency').value;
  localStorage.setItem('bozor_language',lang);
  localStorage.setItem('bozor_theme',theme);
+ localStorage.setItem('bozor_currency',currency);
  document.documentElement.lang=lang;
  applyTheme(theme);
  closeDialog('settingsDialog');
  alert('Танзимот нигоҳ дошта шуд.');
 };
 $('closeSettings').onclick=()=>closeDialog('settingsDialog');
+$('requestAccountDelete').onclick=()=>alert('Дархости нест кардани аккаунт ҳоло ба сервер пайваст нест. Барои пешгирии нестшавии тасодуфӣ, ин амал то омода шудани қисми серверӣ фаъол карда намешавад.');
 $('closePersonal').onclick=()=>closeDialog('personalDialog');
 $('personalForm').addEventListener('submit',async e=>{
  e.preventDefault();
