@@ -272,7 +272,7 @@ function applyLanguage(lang){
  document.title=titleMap[lang];
 }
 const uiLanguageObserver=new MutationObserver(()=>{const lang=localStorage.getItem('bozor_language')||'tg';if(lang!=='tg')applyLanguage(lang);});
-uiLanguageObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+uiLanguageObserver.observe(document.body,{childList:true,subtree:true});
 
 function openSettings(){
  $('appLanguage').value=localStorage.getItem('bozor_language')||'tg';
