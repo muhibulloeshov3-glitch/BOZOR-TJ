@@ -76,6 +76,7 @@ dialog{border:0;border-radius:18px;width:min(92%,480px);padding:0;box-shadow:0 1
 <div class="wizard-error" id="adWizardError" role="alert" hidden></div>
 <div class="wizard-actions"><button type="button" class="secondary" id="adBack" hidden>← Қафо</button><button type="button" class="primary" id="adNext">Next →</button><button type="submit" class="primary" id="adPublish" hidden>Бале, фиристодан</button></div>
 </form></dialog><dialog id="authDialog"><form class="modal" id="authForm"><h2 id="authTitle">Воридшавӣ бо телефон</h2><div class="field" id="phoneField"><label for="authPhone">Рақами телефон</label><input id="authPhone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+992 900 00 00 00"></div><div id="recaptcha-container"></div><div class="field" id="otpField" hidden><label for="authOtp">SMS-коди 6-рақама</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></div><p class="notice" id="authMessage">Рақами телефонро бо рамзи кишвар ворид кунед. Барои Тоҷикистон: +992.</p><div class="actions"><button type="button" class="secondary" id="changePhone" hidden>Тағйири рақам</button><button class="primary" id="authSubmit" type="submit">Ирсоли SMS-код</button></div><div class="actions"><button type="button" class="secondary" id="authClose">Пӯшидан</button></div></form></dialog>
+<dialog id="nameDialog"><form class="modal" id="nameForm"><h2>Хуш омадед ба BOZOR TJ!</h2><p class="wizard-help">Барои анҷом додани сабти ном ном ва насабатонро нависед. Ин ном дар чат ба дигар истифодабарандагон нишон дода мешавад.</p><div class="field"><label for="displayName">Ному насаб</label><input id="displayName" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Масалан, Муҳаммад Раҳимов"></div><p class="notice">Рақами телефони шумо махфӣ мемонад ва дар чат нишон дода намешавад.</p><div class="actions"><button class="primary" id="saveDisplayName" type="submit">Сабт кардан ва идома</button></div><p id="nameError" class="notice" hidden></p></form></dialog>
 <dialog id="detailDialog"><div class="modal" id="detailBody"></div></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -91,14 +92,14 @@ const seed=[
 {id:'demo3',name:'Телефон ва техника',price:0,category:'Электроника',city:'Тоҷикистон',phone:'',description:'Намунаи намоишӣ',emoji:'📱',demo:true,created:2},
 {id:'demo4',name:'Мебел барои хона',price:0,category:'Мебел',city:'Ваҳдат',phone:'',description:'Намунаи намоишӣ',emoji:'🛋️',demo:true,created:1}
 ];
-let ads=[],mine=[],favorites=(()=>{try{return JSON.parse(localStorage.getItem('bozor_favorites'))||[]}catch{return[]}})(),view='all',category='Ҳама',user=null,registerMode=false,postAfterLogin=false;
+let ads=[],mine=[],currentProfile=null,favorites=(()=>{try{return JSON.parse(localStorage.getItem('bozor_favorites'))||[]}catch{return[]}})(),view='all',category='Ҳама',user=null,registerMode=false,postAfterLogin=false;
 const $=id=>document.getElementById(id), money=n=>Number(n)>0?Number(n).toLocaleString('tg-TJ')+' сомонӣ':'Нарх мувофиқа мешавад';
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(){
  let q=$('search').value.trim().toLowerCase(), source=[...ads,...mine.filter(a=>!ads.some(x=>x.id===a.id)),...seed];
  if(view==='chat'||view==='profile'){
   $('listTitle').textContent=view==='chat'?'Чат':'Профил';
-  $('cards').innerHTML=view==='chat'?'<div class="empty">💬<br><b>Чатҳои шумо</b><br>Вақте бо фурӯшандагон суҳбат кунед, паёмҳо дар ин ҷо пайдо мешаванд.</div>':'<div class="empty">👤<br><b>Профили BOZOR TJ</b><br>'+(user?escapeHtml(user.email):'Барои истифодаи профил ворид шавед.')+'<br><br><button class="primary" id="profileAuth">'+(user?'Идора кардани ҳисоб':'Воридшавӣ / Сабти ном')+'</button></div>';
+  $('cards').innerHTML=view==='chat'?'<div class="empty">💬<br><b>Чатҳои шумо</b><br>Чатҳои шумо дар ин ҷо пайдо мешаванд.</div>':'<div class="empty">👤<br><b>Профили BOZOR TJ</b><br>'+(user?escapeHtml(currentProfile?.displayName||'Ном сабт нашудааст'):'Барои истифодаи профил ворид шавед.')+'<br><br><button class="primary" id="profileAuth">'+(user?'Номи ман':'Воридшавӣ бо телефон')+'</button></div>';
   const pa=$('profileAuth');if(pa)pa.onclick=()=>{if(user){alert('Шумо ворид шудаед: '+user.email);}else openAuth();};
   return;
  }
@@ -201,6 +202,47 @@ $('categories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]'
 $('stories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;render();$('categories').scrollIntoView({behavior:'smooth',block:'start'});});
 document.querySelector('nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render();});
 $('cards').addEventListener('click',e=>{let f=e.target.closest('[data-fav]');if(f){let id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('bozor_favorites',JSON.stringify(favorites));render();return;}let d=e.target.closest('[data-detail]');if(d){let a=[...ads,...mine,...seed].find(x=>x.id===d.dataset.detail);if(!a)return;$('detailBody').innerHTML='<h2>'+escapeHtml(a.name)+'</h2><p><b>'+money(a.price)+'</b></p><p>📍 '+escapeHtml(a.city)+' · '+escapeHtml(a.category)+'</p><p>'+escapeHtml(a.description||'Маълумоти иловагӣ нест')+'</p>'+(a.phone?'<p>☎️ <a href="tel:'+escapeHtml(a.phone)+'">'+escapeHtml(a.phone)+'</a></p>':'')+'<div class="actions"><button class="primary" id="closeDetail">Пӯшидан</button></div>';showDialog('detailDialog');$('closeDetail').onclick=()=>closeDialog('detailDialog');}});
-auth.onAuthStateChanged(async u=>{user=u;$('accountBtn').textContent=u?'Баромадан':'Воридшавӣ';if(u&&postAfterLogin){postAfterLogin=false;showDialog('adDialog');}await refreshAds();});
+async function ensureDisplayName(u){
+ currentProfile=null;
+ if(!u)return false;
+ try{
+  const ref=db.collection('userProfiles').doc(u.uid);
+  const snap=await ref.get();
+  if(snap.exists&&String(snap.data().displayName||'').trim().length>=2){currentProfile=snap.data();return true;}
+  $('displayName').value=snap.exists?(snap.data().displayName||''):'';
+  $('nameError').hidden=true;
+  showDialog('nameDialog');
+  return false;
+ }catch(err){
+  console.error('Хатои хондани профил:',err);
+  alert('Профил бор нашуд. Лутфан интернет ва иҷозатҳои Firebase-ро санҷед.');
+  return false;
+ }
+}
+$('nameForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('displayName').value.trim().replace(/\s+/g,' ');
+ if(name.length<2){$('nameError').textContent='Ному насабро дуруст нависед.';$('nameError').hidden=false;return;}
+ const btn=$('saveDisplayName');btn.disabled=true;btn.textContent='Сабт мешавад...';
+ try{
+  const ref=db.collection('userProfiles').doc(auth.currentUser.uid);
+  await ref.set({displayName:name,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  currentProfile={displayName:name};
+  closeDialog('nameDialog');
+  $('accountBtn').textContent=name;
+  render();
+  if(postAfterLogin){postAfterLogin=false;adResetWizard();showDialog('adDialog');}
+ }catch(err){$('nameError').textContent='Ном сабт нашуд: '+err.message;$('nameError').hidden=false;}
+ finally{btn.disabled=false;btn.textContent='Сабт кардан ва идома';}
+});
+auth.onAuthStateChanged(async u=>{
+ user=u;currentProfile=null;
+ $('accountBtn').textContent=u?'Ҳисоб':'Воридшавӣ';
+ if(u){
+  const hasName=await ensureDisplayName(u);
+  if(hasName){$('accountBtn').textContent=currentProfile.displayName;if(postAfterLogin){postAfterLogin=false;adResetWizard();showDialog('adDialog');}}
+ }else if(postAfterLogin){openAuth();}
+ await refreshAds();
+});
 </script>
 </body></html>
