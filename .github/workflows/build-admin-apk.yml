@@ -38,33 +38,4 @@ jobs:
       - name: Prepare admin app
         run: |
           mkdir -p www
-          cp admin.html www/index.html
-          npm init -y
-          npm install @capacitor/core@7 @capacitor/android@7
-          npm install --save-dev @capacitor/cli@7
-
-          npm install firebase@10.14.1 esbuild
-          cat > firebase-entry.js <<'EOF'
-          import firebase from 'firebase/compat/app';
-          import 'firebase/compat/auth';
-          import 'firebase/compat/firestore';
-          window.firebase = firebase;
-          EOF
-          npx esbuild firebase-entry.js --bundle --format=iife --outfile=www/firebase-bundle.js
-          sed -i '/<script src="https:\/\/www.gstatic.com\/firebasejs\/10.14.1\/firebase-.*-compat.js"><\/script>/d' www/index.html
-          sed -i 's#</head>#<script src="./firebase-bundle.js"></script>\n</head>#' www/index.html
-          echo '{"appId":"tj.bozor.admin","appName":"BOZOR TJ Admin","webDir":"www"}' > capacitor.config.json
-          npx cap add android
-          npx cap sync android
-
-      - name: Build Admin APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload Admin APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: BOZOR-TJ-ADMIN-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+   
