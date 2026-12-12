@@ -137,6 +137,18 @@ nav b{font-size:26px}
 .filter-input-row input,.filter-input-row select{border-color:#e2e6ed;background:#fff;color:#17233f}
 .filter-accept{background:#0759df}
 
+
+/* Недвижимость: зеркатегорияҳо */
+.realestate-page{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#fff;color:#20242b;padding:env(safe-area-inset-top) 18px calc(24px + env(safe-area-inset-bottom))}
+.realestate-page[hidden]{display:none!important}
+.realestate-head{display:flex;align-items:center;gap:14px;padding:18px 0 24px}
+.realestate-back{width:42px;height:42px;border:0;border-radius:13px;background:#f1f3f5;color:#20242b;font-size:27px}
+.realestate-title{font-size:25px;font-weight:900}
+.realestate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:0}
+.realestate-item{display:block;width:100%;min-height:56px;padding:12px 0;border:0;border-bottom:1px solid #f0f1f3;background:#fff;color:#30343b;text-align:left;font:600 15px/1.42 Arial,sans-serif}
+.realestate-item span{color:#8b929b;font-weight:400;margin-left:5px;white-space:nowrap}
+@media(max-width:390px){.realestate-page{padding-left:15px;padding-right:15px}.realestate-grid{column-gap:14px}.realestate-item{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -199,6 +211,26 @@ nav b{font-size:26px}
  <div class="filter-label">Минтақа</div>
  <div class="filter-input-row"><select id="filterRegion"><option value="">Ҳамаи минтақаҳо</option><option>Душанбе</option><option>Хуҷанд</option><option>Бохтар</option><option>Кӯлоб</option><option>Ҳисор</option><option>Ваҳдат</option><option>Турсунзода</option><option>Истаравшан</option><option>Панҷакент</option><option>Хоруғ</option><option>Дигар</option></select></div>
  <button class="filter-accept" id="filterAccept" type="button">✓ Қабул</button>
+</section>
+
+
+<section class="realestate-page" id="realEstatePage" hidden aria-label="Зеркатегорияҳои недвижимость">
+ <div class="realestate-head"><button class="realestate-back" id="realEstateBack" type="button" aria-label="Бозгашт">‹</button><div class="realestate-title">Недвижимость</div></div>
+ <div class="realestate-grid" id="realEstateGrid">
+  <div class="realestate-item">Аренда дач <span data-re-count="Аренда дач">0</span></div>
+  <div class="realestate-item">Продажа квартир <span data-re-count="Продажа квартир">0</span></div>
+  <div class="realestate-item">Аренда домов (хавли) <span data-re-count="Аренда домов (хавли)">0</span></div>
+  <div class="realestate-item">Продажа отдельно стоящих зданий <span data-re-count="Продажа отдельно стоящих зданий">0</span></div>
+  <div class="realestate-item">Аренда квартир <span data-re-count="Аренда квартир">0</span></div>
+  <div class="realestate-item">Продажа офисов и помещений <span data-re-count="Продажа офисов и помещений">0</span></div>
+  <div class="realestate-item">Аренда комнат <span data-re-count="Аренда комнат">0</span></div>
+  <div class="realestate-item">Продажа, аренда вагончиков, бытовок, вагон-домов <span data-re-count="Продажа, аренда вагончиков, бытовок, вагон-домов">0</span></div>
+  <div class="realestate-item">Аренда офисов и помещений <span data-re-count="Аренда офисов и помещений">0</span></div>
+  <div class="realestate-item">Продажа, аренда гаражей и стоянок <span data-re-count="Продажа, аренда гаражей и стоянок">0</span></div>
+  <div class="realestate-item">Посуточная аренда квартир, домов <span data-re-count="Посуточная аренда квартир, домов">0</span></div>
+  <div class="realestate-item">Продажа, аренда построек с земельным участком <span data-re-count="Продажа, аренда построек с земельным участком">0</span></div>
+  <div class="realestate-item">Продажа домов (хавли) и дач <span data-re-count="Продажа домов (хавли) и дач">0</span></div>
+ </div>
 </section>
 
 <nav><button class="active" data-view="all"><b>◆</b>Асосӣ</button><button data-view="favorites"><b>♡</b>Избранное</button><button id="navPost"><b>＋</b>Эълон</button><button data-view="chat"><b>▤</b>Паёмҳо</button><button data-view="profile"><b>♙</b>Профил</button></nav>
@@ -500,9 +532,12 @@ $('filterAccept').onclick=()=>{
  closeFilterPage();render();window.scrollTo({top:0,behavior:'smooth'});
 };$('allAdsBtn').onclick=()=>{view='all';category='Ҳама';document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x.dataset.cat==='Ҳама'));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='all'));render();};
 $('toggleCategories').addEventListener('click',()=>{const expanded=$('toggleCategories').getAttribute('aria-expanded')==='true';$('categories').querySelectorAll('.cat[hidden]').forEach(x=>x.hidden=expanded);$('toggleCategories').setAttribute('aria-expanded',String(!expanded));$('toggleCategories').innerHTML=expanded?'<span class="grid-icon">▦</span>Ҳамаи рубрикаҳо':'<span class="grid-icon">▦</span>Пинҳон кардани рубрикаҳо';});
-function chooseCategory(b){category=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));render();}
+function openRealEstatePage(){ $('realEstatePage').hidden=false; document.body.style.overflow='hidden'; window.scrollTo(0,0); }
+function closeRealEstatePage(){ $('realEstatePage').hidden=true; document.body.style.overflow=''; }
+$('realEstateBack').addEventListener('click',closeRealEstatePage);
+function chooseCategory(b){category=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));if(category==='Амвол'){openRealEstatePage();return;}render();}
 $('categories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;chooseCategory(b);});
-$('stories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;render();$('categories').scrollIntoView({behavior:'smooth',block:'start'});});
+$('stories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;if(category==='Амвол'){openRealEstatePage();return;}render();$('categories').scrollIntoView({behavior:'smooth',block:'start'});});
 document.querySelector('nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render();window.scrollTo({top:0,behavior:'smooth'});});
 $('cards').addEventListener('click',e=>{let f=e.target.closest('[data-fav]');if(f){let id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('bozor_favorites',JSON.stringify(favorites));render();return;}let d=e.target.closest('[data-detail]');if(d){let a=[...ads,...mine,...seed].find(x=>x.id===d.dataset.detail);if(!a)return;$('detailBody').innerHTML='<h2>'+escapeHtml(a.name)+'</h2><p><b>'+money(a.price)+'</b></p><p>📍 '+escapeHtml(a.city)+' · '+escapeHtml(a.category)+'</p><p>'+escapeHtml(a.description||'Маълумоти иловагӣ нест')+'</p>'+(a.phone?'<p>☎️ <a href="tel:'+escapeHtml(a.phone)+'">'+escapeHtml(a.phone)+'</a></p>':'')+'<div class="actions"><button class="primary" id="closeDetail">Пӯшидан</button></div>';showDialog('detailDialog');$('closeDetail').onclick=()=>closeDialog('detailDialog');}});
 async function ensureDisplayName(u){
