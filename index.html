@@ -10,8 +10,8 @@
 :root{--blue:#0759df;--blue2:#0b72f5;--ink:#111b3b;--muted:#74809a;--bg:#f5f8ff;--line:#e0e8f6;--green:#087f5b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;padding-bottom:88px}
 header{position:relative;color:var(--ink);padding:10px 16px 12px;background:#fff}
-.top,main{max-width:900px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
-.brand-wrap{display:flex;align-items:center;min-width:0;flex:0 0 auto}.brand{font-size:19px;font-weight:900;letter-spacing:-.6px;white-space:nowrap;color:#101b3b}.brand em{font-style:normal;color:#ff3045}.tag{display:none}
+.top,main{max-width:900px;margin:auto}.top{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:0;padding:2px 0 0}
+.brand-wrap{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;flex:0 0 auto}.brand{font-size:36px;font-weight:900;letter-spacing:-1.2px;white-space:nowrap;color:#123b91;line-height:1.12}.brand em{font-style:normal;color:#f3293d}.tag{display:none}
 .head-actions[hidden]{display:none!important}.search{flex:1;min-width:0;max-width:none;margin:0;background:#fff;border:1px solid #dfe7f5;border-radius:24px;display:flex;align-items:center;padding:0 7px 0 12px;color:#687386;box-shadow:0 3px 12px #00265b12}.search input{width:100%;min-width:0;border:0;outline:0;padding:11px 7px;font-size:14px;background:transparent}.filter-btn{width:36px;height:36px;flex:0 0 36px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-size:19px}
 .search{max-width:900px;margin:8px auto 0;background:#fff;border:1px solid #dfe7f5;border-radius:24px;display:flex;align-items:center;padding:0 10px 0 15px;color:#687386;box-shadow:0 3px 12px #00265b12}.search input{width:100%;min-width:0;border:0;outline:0;padding:13px 9px;font-size:15px;background:transparent}.filter-btn{width:40px;height:38px;flex:0 0 40px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-size:20px}
 main{padding:10px 13px 22px}.heading{font-size:18px;font-weight:900;margin:15px 0 10px}.stories{display:flex;gap:12px;overflow-x:auto;padding:5px 1px 7px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}.story{flex:0 0 66px;border:0;background:transparent;padding:0;text-align:center;color:var(--ink);font-size:10px;font-weight:700;min-width:0}.story img{width:62px;height:62px;display:block;object-fit:cover;border-radius:50%;border:3px solid #fff;outline:2px solid var(--blue);margin:0 auto 7px;background:#eaf1ff}.story span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -77,12 +77,42 @@ body{color:#101a33}
 :root[data-theme="dark"] .profile-menu-row i{color:#929aa6}
 :root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select{background:#11151b;color:#f4f6f8;border-color:#343c47}
 
+
+/* Variant 2: bazar tj home layout */
+header{padding:10px 16px 12px;background:#fff}
+.brand{font-size:clamp(34px,8vw,48px)!important;color:#123b91!important;letter-spacing:-1.5px!important}
+.brand-wrap{padding:0 0 3px}
+.search{width:100%;max-width:none!important;margin:0 auto!important;min-height:48px;border:1.5px solid #a9c2e6!important;border-radius:28px!important;box-shadow:0 3px 12px #123b9120!important}
+.search input{font-size:18px!important;padding:12px 9px!important}
+.filter-btn{width:48px!important;height:42px!important;flex-basis:48px!important;border-radius:22px!important;font-size:22px!important}
+main{padding:8px 14px 24px}
+.stories{gap:13px;padding:7px 2px 12px}
+.story{flex-basis:76px;font-size:11px!important;font-weight:800}
+.story img,.story-plus{width:70px!important;height:70px!important}
+.story img{border:3px solid #fff;outline:2px solid #0870ef}
+.story-create .story-plus{display:grid;place-items:center;margin:0 auto 7px;border-radius:50%;font-size:42px;line-height:1;color:#fff;background:linear-gradient(135deg,#ff3e8d,#8239ed,#ff9a22);outline:2px solid #e34a9a;box-shadow:0 2px 8px #6a35b533}
+.story-create span:last-child{display:block;white-space:normal;line-height:1.05}
+.heading{font-size:22px;margin:16px 0 12px}
+.categories{gap:10px}
+.cat{border-radius:17px;padding:0 0 7px;font-size:13px;box-shadow:0 3px 10px #18345b18}
+.cat .cat-photo{height:78px}
+.cat span{font-size:13px;font-weight:800;min-height:32px;padding:6px 3px 0}
+.more-cats{grid-column:auto;min-height:100%;border-radius:17px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:15px;line-height:1.15;box-shadow:0 4px 12px #0759df35}
+.more-cats .grid-icon{font-size:34px;margin:0;line-height:1}
+.section-row .heading{font-size:22px;margin:24px 0 10px}
+.all-link{font-size:14px!important}
+nav{padding-top:9px}
+nav button{font-size:12px}
+nav b{font-size:26px}
+@media(max-width:370px){.brand{font-size:34px!important}.cat .cat-photo{height:66px}.cat span{font-size:11px}}
+
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand-wrap"><div class="brand">BOZOR <em>TJ</em></div></div><div class="search" id="globalSearch"><span>⌕</span><input id="search" type="search" placeholder="Ҷустуҷӯ дар BOZOR TJ..."><button class="filter-btn" id="filterBtn" aria-label="Филтр">☷</button></div><div class="head-actions" hidden><button id="menuBtn"></button><button id="noticeBtn"></button><button id="accountBtn"></button><button id="moreBtn"></button><button id="topPost"></button></div></div></header>
+<header><div class="top"><div class="brand-wrap"><div class="brand"><span aria-hidden="true">👜</span> bazar <em>tj</em></div></div><div class="search" id="globalSearch"><span>⌕</span><input id="search" type="search" placeholder="Ҷустуҷӯ дар bazar tj..."><button class="filter-btn" id="filterBtn" aria-label="Филтр">☷</button></div><div class="head-actions" hidden><button id="menuBtn"></button><button id="noticeBtn"></button><button id="accountBtn"></button><button id="moreBtn"></button><button id="topPost"></button></div></div></header>
 <main>
 <section class="stories" id="stories" aria-label="Сторис">
+<button class="story story-create" type="button" aria-label="Ҳикояи ман"><span class="story-plus">＋</span><span>Ҳикояи ман</span></button>
 <button class="story" data-cat="Амвол"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=160&q=80" alt=""><span>Хона</span></button>
 <button class="story" data-cat="Мошинҳо"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=160&q=80" alt=""><span>Автомобиль</span></button>
 <button class="story" data-cat="Электроника"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=160&q=80" alt=""><span>Телефон</span></button>
@@ -98,7 +128,7 @@ body{color:#101a33}
 <button class="cat" data-cat="Либос"><img class="cat-photo" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80" alt=""><span>Либос</span></button>
 <button class="cat" data-cat="Сохтмон"><img class="cat-photo" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80" alt=""><span>Строительство</span></button>
 <button class="cat" data-cat="Электрика"><img class="cat-photo" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=400&q=80" alt=""><span>Электрика</span></button>
-<button class="cat" data-cat="Техникаи маишӣ"><img class="cat-photo" src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=400&q=80" alt=""><span>Техникаи маишӣ</span></button>
+<button class="cat" data-cat="Техникаи маишӣ" hidden><img class="cat-photo" src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=400&q=80" alt=""><span>Техникаи маишӣ</span></button>
 <button class="cat" data-cat="Вакансии" hidden><img class="cat-photo" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=400&q=80" alt=""><span>Вакансии</span></button>
 <button class="cat" data-cat="Детский мир" hidden><img class="cat-photo" src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=400&q=80" alt=""><span>Детский мир</span></button>
 <button class="cat" data-cat="Всё для дома" hidden><img class="cat-photo" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80" alt=""><span>Всё для дома</span></button>
@@ -106,7 +136,7 @@ body{color:#101a33}
 <button class="cat" data-cat="Услуги" hidden><img class="cat-photo" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80" alt=""><span>Услуги</span></button>
 <button class="cat" data-cat="Всё для бизнеса" hidden><img class="cat-photo" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" alt=""><span>Всё для бизнеса</span></button>
 <button class="cat" data-cat="Хобби, музыка и спорт" hidden><img class="cat-photo" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=400&q=80" alt=""><span>Хобби, музыка и спорт</span></button>
-<button class="more-cats" id="toggleCategories" type="button" aria-expanded="false"><span class="grid-icon">▦</span>Все рубрики</button>
+<button class="more-cats" id="toggleCategories" type="button" aria-expanded="false"><span class="grid-icon">▦</span><span>Ҳамаи рубрикаҳо</span></button>
 </section>
 <div class="section-row" id="recentHeader"><div class="heading">Эълонҳои охирин</div><button class="all-link" id="allAdsBtn">Ҳамаи эълонҳо →</button></div><div class="toolbar" id="listToolbar"><div class="heading" id="listTitle" style="display:none">Эълонҳо</div><select id="sort"><option value="new">Навтарин</option><option value="cheap">Аввал арзон</option><option value="expensive">Аввал қимат</option></select></div>
 <section class="cards" id="cards"></section>
