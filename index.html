@@ -106,6 +106,23 @@ nav button{font-size:12px}
 nav b{font-size:26px}
 @media(max-width:370px){.brand{font-size:34px!important}.cat .cat-photo{height:66px}.cat span{font-size:11px}}
 
+
+/* Dedicated filter page */
+.filter-page{position:fixed;inset:0;z-index:30;background:#f5f8ff;overflow-y:auto;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom));}
+.filter-page[hidden]{display:none!important}
+.filter-head{display:flex;align-items:center;gap:14px;padding:14px 0 20px;position:sticky;top:0;background:#f5f8ff;z-index:2}
+.filter-back{width:42px;height:42px;border:0;border-radius:14px;background:#e8f0ff;color:#0759df;font-size:26px}
+.filter-title{font-size:24px;font-weight:900}
+.filter-label{font-size:16px;font-weight:800;margin:18px 0 10px}
+.filter-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.filter-cat{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 12px;background:#fff;border:1px solid #dfe8f7;border-radius:14px;color:#111b3b;text-align:left;font-size:14px;font-weight:700}
+.filter-cat .filter-icon{width:38px;height:38px;display:grid;place-items:center;background:#edf4ff;border-radius:12px;font-size:23px;flex:0 0 38px}
+.filter-cat.active{border:2px solid #0759df;background:#eef5ff;color:#0759df}
+.filter-input-row{margin:9px 0}
+.filter-input-row label{display:block;font-size:13px;font-weight:700;margin:0 0 6px;color:#58647c}
+.filter-input-row input,.filter-input-row select{width:100%;height:50px;padding:0 14px;border:1px solid #dce5f3;border-radius:13px;background:#fff;color:#111b3b;font:inherit;font-size:16px;outline:none}
+.filter-accept{position:sticky;bottom:0;width:100%;height:54px;margin-top:22px;border:0;border-radius:15px;background:#0759df;color:white;font-size:17px;font-weight:900;box-shadow:0 5px 15px #0759df35}
+
 </style>
 </head>
 <body>
@@ -141,6 +158,35 @@ nav b{font-size:26px}
 <div class="section-row" id="recentHeader"><div class="heading">Эълонҳои охирин</div><button class="all-link" id="allAdsBtn">Ҳамаи эълонҳо →</button></div><div class="toolbar" id="listToolbar"><div class="heading" id="listTitle" style="display:none">Эълонҳо</div><select id="sort"><option value="new">Навтарин</option><option value="cheap">Аввал арзон</option><option value="expensive">Аввал қимат</option></select></div>
 <section class="cards" id="cards"></section>
 </main>
+
+<section class="filter-page" id="filterPage" hidden aria-label="Саҳифаи филтр">
+ <div class="filter-head"><button class="filter-back" id="filterBack" type="button" aria-label="Бозгашт">‹</button><div class="filter-title">Филтр</div></div>
+ <div class="filter-label">Категория</div>
+ <div class="filter-categories" id="filterCategories">
+  <button class="filter-cat" type="button" data-filter-cat="Амвол"><span class="filter-icon">🏠</span><span>Недвижимость</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Мошинҳо"><span class="filter-icon">🚗</span><span>Автомобиль</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Электроника"><span class="filter-icon">📱</span><span>Телефон</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Компютер"><span class="filter-icon">💻</span><span>Компютер</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Либос"><span class="filter-icon">👕</span><span>Либос</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Сохтмон"><span class="filter-icon">🏗️</span><span>Сохтмон</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Электрика"><span class="filter-icon">💡</span><span>Барқ</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Техникаи маишӣ"><span class="filter-icon">🧺</span><span>Техникаи маишӣ</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Вакансии"><span class="filter-icon">💼</span><span>Ҷойҳои корӣ</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Детский мир"><span class="filter-icon">🧸</span><span>Молҳои кӯдакона</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Всё для дома"><span class="filter-icon">🛋️</span><span>Ҳама барои хона</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Животные и растения"><span class="filter-icon">🐾</span><span>Ҳайвонот ва растаниҳо</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Услуги"><span class="filter-icon">🛠️</span><span>Хизматрасониҳо</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Всё для бизнеса"><span class="filter-icon">🏢</span><span>Ҳама барои тиҷорат</span></button>
+  <button class="filter-cat" type="button" data-filter-cat="Хобби, музыка и спорт"><span class="filter-icon">⚽</span><span>Ҳобби, мусиқӣ ва варзиш</span></button>
+ </div>
+ <div class="filter-label">Нарх</div>
+ <div class="filter-input-row"><label for="filterMin">Аз</label><input id="filterMin" type="number" min="0" inputmode="numeric" placeholder="Аз ..."></div>
+ <div class="filter-input-row"><label for="filterMax">То</label><input id="filterMax" type="number" min="0" inputmode="numeric" placeholder="То ..."></div>
+ <div class="filter-label">Минтақа</div>
+ <div class="filter-input-row"><select id="filterRegion"><option value="">Ҳамаи минтақаҳо</option><option>Душанбе</option><option>Хуҷанд</option><option>Бохтар</option><option>Кӯлоб</option><option>Ҳисор</option><option>Ваҳдат</option><option>Турсунзода</option><option>Истаравшан</option><option>Панҷакент</option><option>Хоруғ</option><option>Дигар</option></select></div>
+ <button class="filter-accept" id="filterAccept" type="button">✓ Қабул</button>
+</section>
+
 <nav><button class="active" data-view="all"><b>◆</b>Асосӣ</button><button data-view="favorites"><b>♡</b>Избранное</button><button id="navPost"><b>＋</b>Эълон</button><button data-view="chat"><b>▤</b>Паёмҳо</button><button data-view="profile"><b>♙</b>Профил</button></nav>
 <dialog id="adDialog"><form class="modal wizard-modal" id="adForm">
 <div class="wizard-top"><span class="wizard-kicker">BOZOR TJ · Эълони нав</span><button type="button" class="wizard-x" id="cancelAd" aria-label="Пӯшидан">×</button></div>
@@ -191,6 +237,7 @@ const seed=[
 {id:'demo3',name:'Телефон ва техника',price:0,category:'Электроника',city:'Тоҷикистон',phone:'',description:'Намунаи намоишӣ',emoji:'📱',demo:true,created:2},
 {id:'demo4',name:'Мебел барои хона',price:0,category:'Мебел',city:'Ваҳдат',phone:'',description:'Намунаи намоишӣ',emoji:'🛋️',demo:true,created:1}
 ];
+let filterCat='',filterMin='',filterMax='',filterRegion='';
 let ads=[],mine=[],currentProfile=null,favorites=(()=>{try{return JSON.parse(localStorage.getItem('bozor_favorites'))||[]}catch{return[]}})(),view='all',category='Ҳама',user=null,registerMode=false,postAfterLogin=false;
 const $=id=>document.getElementById(id), money=n=>Number(n)>0?Number(n).toLocaleString('tg-TJ')+' сомонӣ':'Нарх мувофиқа мешавад';
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -224,7 +271,7 @@ function render(){
   $('profileLogout').onclick=()=>{if(user&&confirm('Аз ҳисоб баромадан?'))auth.signOut();else if(!user)openAuth();};
   return;
  }
- let list=source.filter(a=>(category==='Ҳама'||a.category===category)&&(view!=='favorites'||favorites.includes(a.id))&&(view!=='mine'||(!a.demo&&user&&a.ownerUid===user.uid))&&(a.name+' '+a.city+' '+a.category+' '+(a.description||'')).toLowerCase().includes(q));
+ let list=source.filter(a=>(category==='Ҳама'||a.category===category)&&(!filterCat||a.category===filterCat)&&(!filterMin||Number(a.price||0)>=Number(filterMin))&&(!filterMax||Number(a.price||0)<=Number(filterMax))&&(!filterRegion||String(a.city||'').toLowerCase().includes(filterRegion.toLowerCase()))&&(view!=='favorites'||favorites.includes(a.id))&&(view!=='mine'||(!a.demo&&user&&a.ownerUid===user.uid))&&(a.name+' '+a.city+' '+a.category+' '+(a.description||'')).toLowerCase().includes(q));
  if($('sort').value==='cheap')list.sort((a,b)=>(a.price||0)-(b.price||0));else if($('sort').value==='expensive')list.sort((a,b)=>(b.price||0)-(a.price||0));else list.sort((a,b)=>(b.created||0)-(a.created||0));
  $('listTitle').textContent=view==='favorites'?'Дӯстдоштаҳо':view==='mine'?'Эълонҳои ман':'Эълонҳо';
  const photoFor=a=>a.imageUrl||({'Амвол':'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80','Мошинҳо':'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80','Электроника':'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80','Мебел':'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80','Либос':'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80'}[a.category]||'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=600&q=80');
@@ -422,7 +469,22 @@ $('adForm').addEventListener('submit',async e=>{e.preventDefault();if(adStep!==a
   await db.collection('listings').add(ad);closeDialog('adDialog');adResetWizard();view='mine';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='mine'));await refreshAds();alert('Эълон қабул шуд. Пас аз санҷиши мудир нашр мешавад.');
  }catch(err){$('adWizardError').textContent='Эълон нигоҳ дошта нашуд: '+(err.message||'Хатои номаълум')+'. Агар сурат илова кардед, иҷозати Firebase Storage-ро низ санҷидан лозим аст.';$('adWizardError').hidden=false;btn.disabled=false;btn.textContent='Бале, фиристодан';}
 });
-$('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('menuBtn').onclick=()=>{$('categories').scrollIntoView({behavior:'smooth',block:'start'});};$('accountBtn').onclick=()=>{view='favorites';category='Ҳама';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='favorites'));render();};$('noticeBtn').onclick=()=>alert('Огоҳиномаҳои нав ҳоло нестанд.');$('moreBtn').onclick=()=>{$('sort').scrollIntoView({behavior:'smooth',block:'center'});$('sort').focus();};$('filterBtn').onclick=()=>{ $('sort').focus(); $('sort').scrollIntoView({behavior:'smooth',block:'center'}); };$('allAdsBtn').onclick=()=>{view='all';category='Ҳама';document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x.dataset.cat==='Ҳама'));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='all'));render();};
+$('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('menuBtn').onclick=()=>{$('categories').scrollIntoView({behavior:'smooth',block:'start'});};$('accountBtn').onclick=()=>{view='favorites';category='Ҳама';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='favorites'));render();};$('noticeBtn').onclick=()=>alert('Огоҳиномаҳои нав ҳоло нестанд.');$('moreBtn').onclick=()=>{$('sort').scrollIntoView({behavior:'smooth',block:'center'});$('sort').focus();};function openFilterPage(){
+ $('filterMin').value=filterMin;$('filterMax').value=filterMax;$('filterRegion').value=filterRegion;
+ document.querySelectorAll('.filter-cat').forEach(b=>b.classList.toggle('active',b.dataset.filterCat===filterCat));
+ $('filterPage').hidden=false;document.body.style.overflow='hidden';window.scrollTo(0,0);
+}
+function closeFilterPage(){$('filterPage').hidden=true;document.body.style.overflow='';}
+$('filterBtn').onclick=openFilterPage;
+$('filterBack').onclick=closeFilterPage;
+$('filterCategories').addEventListener('click',e=>{const b=e.target.closest('[data-filter-cat]');if(!b)return;filterCat=filterCat===b.dataset.filterCat?'':b.dataset.filterCat;document.querySelectorAll('.filter-cat').forEach(x=>x.classList.toggle('active',x.dataset.filterCat===filterCat));});
+$('filterAccept').onclick=()=>{
+ const min=$('filterMin').value.trim(),max=$('filterMax').value.trim();
+ if(min&&max&&Number(min)>Number(max)){alert('Нархи «Аз» набояд аз нархи «То» зиёд бошад.');return;}
+ filterMin=min;filterMax=max;filterRegion=$('filterRegion').value;
+ category='Ҳама';view='all';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='all'));
+ closeFilterPage();render();window.scrollTo({top:0,behavior:'smooth'});
+};$('allAdsBtn').onclick=()=>{view='all';category='Ҳама';document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x.dataset.cat==='Ҳама'));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view==='all'));render();};
 $('toggleCategories').addEventListener('click',()=>{const expanded=$('toggleCategories').getAttribute('aria-expanded')==='true';$('categories').querySelectorAll('.cat[hidden]').forEach(x=>x.hidden=expanded);$('toggleCategories').setAttribute('aria-expanded',String(!expanded));$('toggleCategories').innerHTML=expanded?'<span class="grid-icon">▦</span>Ҳамаи рубрикаҳо':'<span class="grid-icon">▦</span>Пинҳон кардани рубрикаҳо';});
 function chooseCategory(b){category=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));render();}
 $('categories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;chooseCategory(b);});
